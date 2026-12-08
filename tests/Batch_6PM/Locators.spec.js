@@ -23,6 +23,11 @@ test('Locators', async ({ page }) => {
     // // 4. getByText()
     // await page.getByText('Forgot your password? ').click();
 
+
+    // https://demoqa.com/upload-download
+    // https://demoqa.com/buttons
+    // https://demoqa.com/menu
+
     
 
 });
