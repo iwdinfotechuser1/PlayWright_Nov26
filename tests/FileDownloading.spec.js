@@ -2,7 +2,7 @@ const { test, expect } = require('@playwright/test');
 
 test('Locators', async ({ page }) => {
 
-    const fs = require('fs');
+    const fs = require('fs');    // fs -> File System (module) provided by node.js
 
     await page.goto('https://demoqa.com/upload-download');
 
@@ -14,17 +14,15 @@ test('Locators', async ({ page }) => {
     const fileName = download.suggestedFilename();
     console.log('Download File:', fileName);
 
-    const path = require('path');
+    const filePath = './downloads/' +fileName;
+    await download.saveAs(filePath);
 
-    const downloadFolder = path.resolve('downloads');
-    fs.mkdirSync(downloadFolder, {recursive: true});
+    const fileExists = fs.existsSync(filePath);
+    expect(fileExists).toBeTruthy();
 
-    const filepath = path.join(downloadFolder, fileName);
-    await download.saveAs(filepath);
-
-    expect(fs.existsSync(filepath)).toBeTruthy();
-    const stats = fs.statSync(filepath);
+    const stats = fs.statSync(filePath);
     expect(stats.size).toBeGreaterThan(0);
-    console.log('File downloaded & verified');
+
+    console.log('File downloaded & Verified Successfully');
 
 });

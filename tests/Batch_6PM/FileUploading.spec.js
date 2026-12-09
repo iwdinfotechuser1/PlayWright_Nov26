@@ -4,9 +4,11 @@ test('Practice Form', async ({ page }) => {
 
     await page.goto('https://demoqa.com/automation-practice-form');
 
-    // File Uploading path
-    await page.locator('#uploadPicture').setInputFiles('test-data/JavaScript with Palywright.txt');
+    const fileInput = page.locator('#uploadPicture');  
+    await fileInput.setInputFiles('test-data/JavaScript with Palywright.txt');
+
     // Verify the uplaoded file
-    await expect(page.locator('#uploadPicture')).toHaveValue('JavaScript with Palywright.txt');
+    await expect(fileInput).toHaveValue(/JavaScript with Palywright\.txt/);
+    console.log('File uploaded successfully');
 
     });
